@@ -1,34 +1,60 @@
 import type { Config } from "tailwindcss";
 
+const c = (name: string) => `oklch(var(--${name}) / <alpha-value>)`;
+
 const config: Config = {
   content: [
     "./src/**/*.{astro,ts,tsx}",
     "./data/**/*.{ts,tsx}",
   ],
+  future: { hoverOnlyWhenSupported: true },
   theme: {
     extend: {
       fontFamily: {
         sans: ["Arial", "Calibri", "sans-serif"],
-        display: ["Arial", "Calibri", "sans-serif"],
+        display: ["Georgia", "'Iowan Old Style'", "'Palatino Linotype'", "serif"],
+        mono: ["ui-monospace", "Consolas", "'SFMono-Regular'", "monospace"],
       },
       colors: {
-        background: "hsl(210 35% 98%)",
-        foreground: "hsl(222 24% 18%)",
-        card: "hsl(0 0% 100%)",
-        "card-foreground": "hsl(222 24% 18%)",
-        popover: "hsl(0 0% 100%)",
-        "popover-foreground": "hsl(222 24% 18%)",
-        primary: "hsl(222 58% 28%)",
-        "primary-foreground": "hsl(0 0% 100%)",
-        secondary: "hsl(210 30% 94%)",
-        "secondary-foreground": "hsl(222 24% 20%)",
-        muted: "hsl(210 25% 92%)",
-        "muted-foreground": "hsl(215 14% 42%)",
-        accent: "hsl(198 55% 32%)",
-        "accent-foreground": "hsl(0 0% 100%)",
-        border: "hsl(210 22% 88%)",
-        input: "hsl(210 22% 88%)",
-        ring: "hsl(222 58% 28%)",
+        background: c("paper"),
+        foreground: c("ink"),
+        card: c("surface"),
+        "card-foreground": c("ink"),
+        primary: c("green-800"),
+        "primary-foreground": c("surface"),
+        secondary: c("sepia-100"),
+        "secondary-foreground": c("ink"),
+        muted: c("paper-deep"),
+        "muted-foreground": c("ink-muted"),
+        accent: c("sepia-700"),
+        "accent-foreground": c("surface"),
+        border: c("line"),
+        input: c("line"),
+        ring: c("green-700"),
+        paper: { DEFAULT: c("paper"), deep: c("paper-deep") },
+        sage: c("sage"),
+        surface: c("surface"),
+        code: c("code"),
+        green: {
+          100: c("green-100"),
+          200: c("green-200"),
+          300: c("green-300"),
+          700: c("green-700"),
+          800: c("green-800"),
+          900: c("green-900"),
+        },
+        sepia: {
+          100: c("sepia-100"),
+          200: c("sepia-200"),
+          300: c("sepia-300"),
+          700: c("sepia-700"),
+          800: c("sepia-800"),
+        },
+        olive: {
+          100: c("olive-100"),
+          300: c("olive-300"),
+          800: c("olive-800"),
+        },
       },
       borderRadius: {
         lg: "0.75rem",
@@ -36,10 +62,10 @@ const config: Config = {
         sm: "0.375rem",
       },
       boxShadow: {
-        soft: "0 14px 35px rgba(15, 23, 42, 0.08)",
+        soft: "0 1px 2px oklch(0.3 0.04 100 / 0.06), 0 12px 32px oklch(0.3 0.04 100 / 0.08)",
       },
       backgroundImage: {
-        grid: "radial-gradient(circle at 1px 1px, rgba(15, 23, 42, 0.08) 1px, transparent 0)",
+        grid: "radial-gradient(circle at 1px 1px, oklch(0.4 0.05 100 / 0.09) 1px, transparent 0)",
       },
     },
   },

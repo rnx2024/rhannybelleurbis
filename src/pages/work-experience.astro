@@ -1,7 +1,41 @@
 ---
 import Layout from "../components/Layout.astro";
 import SectionHeading from "../components/SectionHeading.astro";
-import Card from "../components/Card.astro";
 import { workExperience } from "../../data/site";
 ---
-<Layout><main class="mx-auto max-w-6xl px-4 py-16 md:py-24"><SectionHeading eyebrow="Experience" title="Work experience" /><div class="mt-10 space-y-6">{workExperience.map((role) => <div class="border-l border-sky-200/70 pl-6"><div class="relative"><div class="absolute -left-[33px] top-7 h-3 w-3 rounded-full bg-[#87CEFA] ring-4 ring-white shadow-sm"></div><Card title={role.role} description={`${role.company} · ${role.period}`}><ul class="list-disc space-y-2 pl-5 text-sm leading-6 text-muted-foreground">{role.highlights.map((item) => <li>{item}</li>)}</ul></Card></div></div>)}</div></main></Layout>
+<Layout>
+  <main class="mx-auto max-w-6xl px-4 py-16 md:py-24">
+    <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+      <SectionHeading eyebrow="Experience" title="Work experience" description="Select a role to see what I did there." />
+      <div class="flex gap-2" role="group" aria-label="Expand or collapse all roles">
+        <button type="button" id="expand-all" class="min-h-[44px] rounded-full border border-green-700 bg-surface px-4 text-sm font-medium text-green-900 transition-colors hover:bg-green-100">Expand all</button>
+        <button type="button" id="collapse-all" class="min-h-[44px] rounded-full border border-green-700 bg-surface px-4 text-sm font-medium text-green-900 transition-colors hover:bg-green-100">Collapse all</button>
+      </div>
+    </div>
+    <ol class="mt-10 space-y-6 border-l-2 border-green-200 pl-6 md:pl-8">
+      {workExperience.map((role, i) => (
+        <li class="relative">
+          <span class={`absolute -left-[33px] top-7 h-3 w-3 rounded-full ring-4 ring-background md:-left-[41px] ${role.period.includes("Present") ? "bg-green-800" : "bg-sepia-700"}`} aria-hidden="true"></span>
+          <details open={i === 0} class="group overflow-hidden rounded-2xl border border-sepia-200 bg-sepia-100 shadow-soft transition-colors open:bg-surface" data-role>
+            <summary class="flex cursor-pointer list-none items-start justify-between gap-4 p-6 [&::-webkit-details-marker]:hidden">
+              <div class="space-y-1">
+                <h3 class="font-display text-xl font-semibold tracking-tight text-sepia-800">{role.role}</h3>
+                <p class="text-sm text-muted-foreground">{role.company} · {role.period}</p>
+                {role.period.includes("Present") && <span class="mt-1 inline-flex rounded-full border border-green-300 bg-green-100 px-2.5 py-0.5 text-xs font-semibold text-green-900">Current role</span>}
+              </div>
+              <span class="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-green-800 text-surface transition-transform group-open:rotate-180" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6" /></svg>
+              </span>
+            </summary>
+            <ul class="list-disc space-y-2 px-6 pb-6 pl-11 pr-6 text-sm leading-6 text-muted-foreground">{role.highlights.map((item) => <li>{item}</li>)}</ul>
+          </details>
+        </li>
+      ))}
+    </ol>
+  </main>
+</Layout>
+<script>
+  const roles = () => document.querySelectorAll<HTMLDetailsElement>("[data-role]");
+  document.getElementById("expand-all")?.addEventListener("click", () => roles().forEach((d) => (d.open = true)));
+  document.getElementById("collapse-all")?.addEventListener("click", () => roles().forEach((d) => (d.open = false)));
+</script>

@@ -9,36 +9,72 @@ export const profile = {
   github: "https://www.github.com/rnx2024",
 };
 
-export const projectCategories = [
+export type ProjectImage = { src: string; alt: string; label: string };
+export type Project = {
+  name: string;
+  summary: string;
+  built: string;
+  stack: string[];
+  href: string;
+  linkLabel: string;
+  secondaryHref?: string;
+  secondaryLabel?: string;
+  images?: ProjectImage[];
+  snippet?: string;
+};
+
+export const projectCategories: { title: string; items: Project[] }[] = [
   {
     title: "AI Apps",
     items: [
       {
         name: "TripBites",
-        summary: "A travel assistant built with Next.js and LangGraph. It uses a multi-step workflow to gather trip information and return a useful answer in one place.",
-        problem: "Trip planning often means checking several sources and pulling the details together by hand.",
+        summary: "A travel assistant built with Next.js and LangGraph. It uses a multi-step workflow to gather trip information and return useful answers in one place.",
         built: "Built the interface in Next.js and the workflow in LangGraph, using a ReAct-style approach to break requests into smaller tasks.",
-        engineeringNote: "The project focuses on workflow orchestration rather than treating the app as a single chat prompt.",
         stack: ["TypeScript", "Next.js", "LangGraph", "ReAct"],
         href: "https://news-weather-agent-frontend.vercel.app",
-      },
-      {
-        name: "VoiceBuddy",
-        summary: "A document-to-audio app that summarizes uploaded documents and turns the summary—or the full document—into narration using OpenAI TTS.",
-        problem: "Long documents are not always convenient to read, especially when someone needs to review them away from a screen.",
-        built: "Built a Streamlit interface that accepts documents, creates a summary when requested, and generates narrated audio.",
-        engineeringNote: "The app supports both summarized and full-document narration instead of forcing one workflow on every document.",
-        stack: ["Python", "Streamlit", "OpenAI TTS"],
-        href: "https://voicebuddy-ai-ver1.streamlit.app",
+        linkLabel: "View project",
+        images: [{ src: "projects/tripbites-main.png", alt: "TripBites main screen with the trip assistant", label: "Main screen" }],
       },
       {
         name: "CarInsure Bot",
-        summary: "A question-and-answer app for car-insurance documents. It retrieves relevant policy information before answering questions in plain language.",
-        problem: "Insurance documents can be difficult to search when a policyholder needs a quick answer.",
+        summary: "Answers questions about policies, coverage and exclusions for car insurance policy owners and applicants, using the policy documents to keep answers accurate.",
         built: "Built a Streamlit interface with LlamaIndex to retrieve relevant content before generating an answer.",
-        engineeringNote: "The retrieval step keeps the response tied to the available policy material instead of relying only on the model’s general knowledge.",
         stack: ["Python", "Streamlit", "LlamaIndex"],
         href: "https://chatbot-insurance-ver1.streamlit.app",
+        linkLabel: "View project",
+        images: [
+          { src: "projects/carinsure-bot-chatbox.png", alt: "CarInsure Bot chat box answering a policy question", label: "Chat box" },
+          { src: "projects/carinsure-bot-login-reg.png", alt: "CarInsure Bot login and registration page", label: "Login and registration" },
+        ],
+      },
+    ],
+  },
+  {
+    title: "Libraries",
+    items: [
+      {
+        name: "retryguard",
+        summary: "A Python library on PyPI that classifies exceptions as retryable or non-retryable, so services stop blindly retrying errors and validation failures.",
+        built: "Published a dependency-light classifier that returns a decision with a stable reason code and a retry delay. It covers HTTP clients, Postgres, SQLAlchemy, Redis, and the AWS, Google Cloud and Azure SDKs, and works alongside Tenacity and Celery.",
+        stack: ["Python", "PyPI", "Tenacity", "Celery"],
+        href: "https://pypi.org/project/retryguard/",
+        linkLabel: "View on PyPI",
+        secondaryHref: "https://github.com/rnx2024/retryguard",
+        secondaryLabel: "GitHub",
+        snippet: `from retryguard import ErrorClassifier
+
+classifier = ErrorClassifier()
+
+try:
+    ...
+except Exception as exc:
+    decision = classifier.classify(exc)
+    if decision.retryable:
+        delay = decision.retry_after_seconds or 2.0
+        print("retry", delay, decision.reason_code)
+    else:
+        print("fail", decision.reason_code)`,
       },
     ],
   },
@@ -50,20 +86,22 @@ export const workExperience = [
     company: "Cadence Education",
     period: "June 2026 – Present",
     highlights: [
-      "Keep branch automations running by investigating failures, fixing workflows, and handling operational issues.",
-      "Rebuild selected Power Automate, Make, and n8n workflows as OpenWorkflows, with clearer failure handling and stronger control over integrations.",
-      "Turn business requirements into implementation plans, workflow and agent designs, acceptance criteria, and documentation.",
+      "Main point person for the company's production automations. Handle every failure fix and feature request.",
+      "Run end-to-end testing and QA automation so the systems stay reliable.",
+      "Improve the automation architecture so changing business rules are always captured.",
+      "Build secure automations and migrations that connect Microsoft, CRM and third-party systems, and turn business needs into clear requirements, designs and documentation.",
     ],
   },
   {
-    role: "AI Automation Engineer (Freelance)",
-    company: "Strategic AI Consultants",
-    period: "March 2026 – May 2026",
+    role: "Backend & QA Automation Engineer",
+    company: "Freelance",
+    period: "January 2026 – Present",
     highlights: [
-      "Built an n8n-orchestrated predictive lead scoring workflow, reducing manual lead review time by up to 75%.",
-      "Developed a client onboarding automation, reducing setup time by up to 3 hours per client.",
-      "Joined client-discovery calls with the founder, clarified requirements, and helped move projects through implementation and handoff.",
-      "Reviewed existing workflows, fixed integration issues, and identified follow-up automation work.",
+      "Deliver QA automation and end-to-end testing for client applications.",
+      "Build backend and distributed systems.",
+      "Build knowledge bases and OCR extraction systems for digital libraries.",
+      "Built a lead scoring system for an AI consultancy that cut manual lead review by up to 75%, and a client onboarding automation that saves up to 3 hours per client.",
+      "Turn client needs into working workflows, and review existing workflows to fix integration issues and find the next automation opportunities.",
     ],
   },
   {
@@ -71,11 +109,11 @@ export const workExperience = [
     company: "PopAI Technologies",
     period: "August 2025 – April 2026",
     highlights: [
-      "Built backend workflows for enterprise AI products, including a RAG knowledge manager, sales agents, and recruitment agents.",
-      "Built ETL and reporting pipelines, KPI monitoring systems, WebSocket message monitoring, and QA data systems for internal operations.",
-      "Developed n8n workflows, LangChain and LangGraph agents, and FastAPI services.",
-      "Added monitoring, failure handling, notifications, API tests, QA guides, and documentation for internal and client-facing AI agents.",
-      "Worked with project managers, frontend developers, QA teams, and end users to turn requirements into working automation and AI features.",
+      "One of the main backend engineers for the company's flagship AI agents: Knowledge Manager, Sales Agent and Recruitment Agent.",
+      "Built backend systems that bring together APIs, databases, CRMs and internal platforms to support daily operations, reporting and KPI tracking.",
+      "Reviewed, improved and migrated existing agents and workflows.",
+      "Ran end-to-end testing and QA automation, resolved performance issues, and wrote feature records, process documents and QA guides.",
+      "Worked with product and project managers, frontend, DevOps, QA and client stakeholders to keep solutions aligned with business needs. Researched new AI tools and workflow technologies and turned them into working business features.",
     ],
   },
   {
@@ -83,9 +121,9 @@ export const workExperience = [
     company: "Behavior Education Services Team (BEST)",
     period: "March 2025 – August 2025",
     highlights: [
-      "Led HR and recruitment process improvements that increased team productivity by 50%.",
-      "Designed and built an OCR and information-extraction app for tenant application forms.",
-      "Created training materials and delivered AI training across departments, contributing to 86% business AI fluency.",
+      "Led process improvements, workflow development and AI solutions, including custom GPTs that improved team efficiency by 50%.",
+      "Built AI and automation tools that made recruitment 44% faster, along with AI applications connected to third-party tools for document intake, data processing and reporting.",
+      "Delivered practical, task-based AI training that raised AI fluency to 86% across the business.",
     ],
   },
   {
@@ -93,9 +131,9 @@ export const workExperience = [
     company: "Talents2Germany",
     period: "August 2024 – March 2025",
     highlights: [
-      "Automated HR, recruitment, and reporting workflows using JavaScript, Google Apps Script, and Python.",
-      "Increased team productivity by 50% by automating candidate application updates and building an FAQ chatbot.",
-      "Built automated reporting and predictive-analysis workflows to support business planning and decision-making.",
+      "Maintained accurate candidate dashboards and analyzed data to find improvements to processes and workflows.",
+      "Identified bottlenecks and resolved them with AI tools and automation, including automated candidate application updates and an FAQ chatbot, increasing team productivity by 50%.",
+      "Mentored interns through guidance on AI tools and prompt engineering training.",
     ],
   },
 ];

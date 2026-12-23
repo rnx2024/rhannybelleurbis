@@ -1,4 +1,17 @@
 ---
-const { title, description, class: className = "" } = Astro.props;
+type Tone = "plain" | "green" | "sepia" | "olive";
+const { title, description, tone = "plain", class: className = "" } = Astro.props as { title: string; description?: string; tone?: Tone; class?: string };
+const tones: Record<Tone, { box: string; title: string }> = {
+  plain: { box: "border-border bg-surface", title: "text-green-900" },
+  green: { box: "border-green-200 bg-green-100", title: "text-green-900" },
+  sepia: { box: "border-sepia-200 bg-sepia-100", title: "text-sepia-800" },
+  olive: { box: "border-olive-300/60 bg-olive-100", title: "text-olive-800" },
+};
+const t = tones[tone] ?? tones.plain;
+const hasMedia = Astro.slots.has("media");
 ---
-<article class={`rounded-2xl border border-sky-200/70 bg-gradient-to-br from-sky-100 via-sky-50 to-blue-100 text-card-foreground shadow-soft ${className}`}><div class="flex flex-col space-y-1.5 p-6"><h3 class="font-display text-xl font-semibold tracking-tight text-[#0B3B5E]">{title}</h3>{description && <p class="text-sm text-muted-foreground">{description}</p>}</div><div class="p-6 pt-0"><slot /></div></article>
+<article class={`flex flex-col overflow-hidden rounded-2xl border shadow-soft ${t.box} ${className}`}>
+  {hasMedia && <div class="p-3 pb-0"><slot name="media" /></div>}
+  <div class="flex flex-col space-y-1.5 p-6"><h3 class={`font-display text-xl font-semibold tracking-tight ${t.title}`}>{title}</h3>{description && <p class="text-sm leading-6 text-muted-foreground">{description}</p>}</div>
+  <div class="flex flex-1 flex-col p-6 pt-0"><slot /></div>
+</article>

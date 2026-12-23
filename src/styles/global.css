@@ -2,11 +2,45 @@
 @tailwind components;
 @tailwind utilities;
 
-:root { color-scheme: light; }
-html, body { background: hsl(210 35% 98%); color: hsl(222 24% 18%); }
+/* Color roles as OKLCH channels (L C H). Components use the Tailwind names mapped in tailwind.config.ts. */
+:root {
+  color-scheme: light;
+  --paper: 0.972 0.014 85;
+  --paper-deep: 0.935 0.03 82;
+  --sage: 0.95 0.03 150;
+  --surface: 0.992 0.007 85;
+  --ink: 0.26 0.03 130;
+  --ink-muted: 0.44 0.03 100;
+  --line: 0.85 0.03 85;
+  --code: 0.27 0.03 150;
+
+  --green-100: 0.93 0.045 150;
+  --green-200: 0.87 0.07 150;
+  --green-300: 0.78 0.09 150;
+  --green-700: 0.45 0.1 152;
+  --green-800: 0.37 0.08 152;
+  --green-900: 0.3 0.06 153;
+
+  --sepia-100: 0.925 0.04 82;
+  --sepia-200: 0.87 0.06 80;
+  --sepia-300: 0.78 0.08 78;
+  --sepia-700: 0.45 0.09 62;
+  --sepia-800: 0.37 0.07 62;
+
+  --olive-100: 0.93 0.05 115;
+  --olive-300: 0.8 0.1 115;
+  --olive-800: 0.38 0.08 118;
+}
+
+html { background: oklch(var(--paper)); color: oklch(var(--ink)); scroll-padding-top: 6rem; }
 body {
   min-height: 100vh;
-  background-image: radial-gradient(circle at 12% 8%, rgba(30, 64, 175, 0.08), transparent 40%), radial-gradient(circle at 82% 18%, rgba(14, 116, 144, 0.08), transparent 35%), linear-gradient(180deg, hsl(210 35% 99%), hsl(210 30% 96%));
+  background-image:
+    radial-gradient(circle at 10% 6%, oklch(0.85 0.08 150 / 0.22), transparent 38%),
+    radial-gradient(circle at 88% 14%, oklch(0.84 0.07 80 / 0.28), transparent 34%);
+  background-color: oklch(var(--paper));
 }
 .bg-grid { background-size: 26px 26px; }
-::selection { background: rgba(30, 64, 175, 0.16); }
+::selection { background: oklch(0.8 0.1 150 / 0.4); }
+:focus-visible { outline: 2px solid oklch(var(--green-700)); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
