@@ -8,7 +8,7 @@ const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL :
 const images = project.images ?? [];
 const imgClass = "h-full w-full object-contain outline outline-1 -outline-offset-1 outline-black/10";
 ---
-<Card title={project.name} description={project.summary} tone={tone}>
+<Card title={project.name} description={project.summary} tone={tone} lift>
   {images.length > 0 && (
     <div slot="media" data-gallery>
       <div class="aspect-[16/10] overflow-hidden rounded-xl bg-paper-deep p-2">

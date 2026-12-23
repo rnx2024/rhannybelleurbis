@@ -43,4 +43,10 @@ body {
 .bg-grid { background-size: 26px 26px; }
 ::selection { background: oklch(0.8 0.1 150 / 0.4); }
 :focus-visible { outline: 2px solid oklch(var(--green-700)); outline-offset: 2px; }
-@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+@keyframes reveal { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+.js [data-reveal]:not(.is-visible) { opacity: 0; }
+.js [data-reveal].is-visible { animation: reveal 300ms ease-out backwards; animation-delay: var(--reveal-delay, 0ms); }
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+  .js [data-reveal]:not(.is-visible) { opacity: 1; }
+}

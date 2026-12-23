@@ -63,6 +63,7 @@ const config: Config = {
       },
       boxShadow: {
         soft: "0 1px 2px oklch(0.3 0.04 100 / 0.06), 0 12px 32px oklch(0.3 0.04 100 / 0.08)",
+        lift: "0 2px 4px oklch(0.3 0.04 100 / 0.08), 0 20px 40px oklch(0.3 0.04 100 / 0.14)",
       },
       backgroundImage: {
         grid: "radial-gradient(circle at 1px 1px, oklch(0.4 0.05 100 / 0.09) 1px, transparent 0)",

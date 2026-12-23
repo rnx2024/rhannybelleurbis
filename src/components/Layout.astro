@@ -14,8 +14,25 @@ const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL :
     <meta name="description" content={description} />
     <link rel="icon" href={`${base}rnx-logo.png`} />
     <title>{title}</title>
+    <script is:inline>document.documentElement.classList.add("js");</script>
   </head>
   <body class="font-sans">
     <div class="min-h-screen bg-grid"><SiteHeader /><slot /><SiteFooter /></div>
+    <script>
+      const items = document.querySelectorAll<HTMLElement>("[data-reveal]");
+      if (!("IntersectionObserver" in window)) {
+        items.forEach((el) => el.classList.add("is-visible"));
+      } else {
+        const io = new IntersectionObserver((entries) => {
+          entries.filter((e) => e.isIntersecting).forEach((e, i) => {
+            const el = e.target as HTMLElement;
+            el.style.setProperty("--reveal-delay", `${Math.min(i, 3) * 100}ms`);
+            el.classList.add("is-visible");
+            io.unobserve(el);
+          });
+        }, { threshold: 0.12 });
+        items.forEach((el) => io.observe(el));
+      }
+    </script>
   </body>
 </html>
