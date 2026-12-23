@@ -1,6 +1,6 @@
 export const profile = {
   name: "Rhanny Belle Urbis",
-  role: "AI Automation Engineer | Backend Systems & AI Agents",
+  role: "AI & Automation Engineer | Backend Systems | QA Automation",
   shortBio:
     "I build backend services, AI workflows, and automations that help teams reduce manual work, run reliably, and handle business data securely.",
   location: "Ilocos Sur, Philippines",
