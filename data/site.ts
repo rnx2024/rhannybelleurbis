@@ -117,7 +117,7 @@ export const workExperience = [
     company: "Cadence Education",
     period: "June 2026 – Present",
     highlights: [
-      "Main point person for the company's production automations. Handle every failure fix and feature request.",
+      "Point person for production automations, handling failure fixes and feature requests.",
       "Run end-to-end testing and QA automation so the systems stay reliable.",
       "Improve the automation architecture so changing business rules are always captured.",
       "Build secure automations and migrations that connect Microsoft, CRM and third-party systems, and turn business needs into clear requirements, designs and documentation.",
