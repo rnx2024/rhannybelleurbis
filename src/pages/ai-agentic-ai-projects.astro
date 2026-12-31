@@ -2,7 +2,36 @@
 import Layout from "../components/Layout.astro";
 import SectionHeading from "../components/SectionHeading.astro";
 import ProjectCard from "../components/ProjectCard.astro";
-import { projectCategories } from "../../data/site";
-const projects = projectCategories.flatMap((category) => category.items);
+import { projectCategories, workProjects } from "../../data/site";
+const groups = [
+  { id: "work", label: "Work", columns: "md:grid-cols-2", projects: workProjects },
+  { id: "personal", label: "Personal", columns: "md:grid-cols-3", projects: projectCategories.flatMap((category) => category.items) },
+];
 ---
-<Layout><main class="mx-auto max-w-6xl px-4 py-16 md:py-24"><SectionHeading eyebrow="Projects" title="Projects" description="AI applications and a published library I’ve built, from Streamlit prototypes to full-stack TypeScript and Next.js builds." /><div class="mt-10 grid gap-6 md:grid-cols-3">{projects.map((project) => <ProjectCard project={project} />)}</div></main></Layout>
+<Layout>
+  <main class="mx-auto max-w-6xl px-4 py-16 md:py-24">
+    <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+      <SectionHeading eyebrow="Projects" title="Projects" description="AI automation, backend and QA systems from my work, plus apps and a published library I’ve built on my own." />
+      <div class="flex shrink-0 gap-2" role="group" aria-label="Choose which projects to show">
+        {groups.map((group, i) => (
+          <button type="button" data-tab={group.id} aria-pressed={i === 0 ? "true" : "false"} aria-controls={`${group.id}-projects`} class="min-h-[44px] rounded-full border border-green-700 bg-surface px-4 text-sm font-medium text-green-900 transition-colors hover:bg-green-100 aria-pressed:bg-green-800 aria-pressed:text-surface">{group.label}</button>
+        ))}
+      </div>
+    </div>
+    {groups.map((group, i) => (
+      <section id={`${group.id}-projects`} data-panel={group.id} aria-label={group.label} class={`mt-10 grid gap-6 ${group.columns} ${i > 0 ? "js-hidden" : ""}`}>
+        {group.projects.map((project) => <ProjectCard project={project} />)}
+      </section>
+    ))}
+  </main>
+</Layout>
+<script>
+  const tabs = document.querySelectorAll<HTMLButtonElement>("[data-tab]");
+  const panels = document.querySelectorAll<HTMLElement>("[data-panel]");
+  tabs.forEach((tab) =>
+    tab.addEventListener("click", () => {
+      tabs.forEach((t) => t.setAttribute("aria-pressed", String(t === tab)));
+      panels.forEach((panel) => panel.classList.toggle("js-hidden", panel.dataset.panel !== tab.dataset.tab));
+    }),
+  );
+</script>

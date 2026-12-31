@@ -11,7 +11,7 @@ const imgClass = "h-full w-full object-contain outline outline-1 -outline-offset
 <Card title={project.name} description={project.summary} tone={tone} lift>
   {images.length > 0 && (
     <div slot="media" data-gallery>
-      <div class="aspect-[16/10] overflow-hidden rounded-xl bg-paper-deep p-2">
+      <div class={`${images[0].strip ? "aspect-[18/5]" : "aspect-[16/10]"} overflow-hidden rounded-xl bg-paper-deep p-2`}>
         {images.map((img, i) => <img src={`${base}${img.src}`} alt={img.alt} loading="lazy" data-slide hidden={i > 0} class={`${imgClass} rounded-md`} />)}
       </div>
       {images.length > 1 && (
@@ -31,10 +31,12 @@ const imgClass = "h-full w-full object-contain outline outline-1 -outline-offset
   )}
   {showBuilt && <p class="text-sm leading-6 text-muted-foreground"><strong class="text-green-900">What I built:</strong> {project.built}</p>}
   <div class="mt-4 flex flex-wrap gap-2">{project.stack.map((item) => <Badge>{item}</Badge>)}</div>
-  <div class="mt-auto flex flex-wrap gap-3 pt-5">
-    <Button href={project.href} variant="outline" class="flex-1">{project.linkLabel} →</Button>
-    {project.secondaryHref && <Button href={project.secondaryHref} variant="outline">{project.secondaryLabel} →</Button>}
-  </div>
+  {project.href && (
+    <div class="mt-auto flex flex-wrap gap-3 pt-5">
+      <Button href={project.href} variant="outline" class="flex-1">{project.linkLabel} →</Button>
+      {project.secondaryHref && <Button href={project.secondaryHref} variant="outline">{project.secondaryLabel} →</Button>}
+    </div>
+  )}
 </Card>
 <script>
   document.querySelectorAll<HTMLElement>("[data-gallery]").forEach((g) => {

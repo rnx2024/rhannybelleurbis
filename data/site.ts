@@ -9,19 +9,50 @@ export const profile = {
   github: "https://www.github.com/rnx2024",
 };
 
-export type ProjectImage = { src: string; alt: string; label: string };
+export type ProjectImage = { src: string; alt: string; label: string; strip?: boolean };
 export type Project = {
   name: string;
   summary: string;
   built: string;
   stack: string[];
-  href: string;
-  linkLabel: string;
+  href?: string;
+  linkLabel?: string;
   secondaryHref?: string;
   secondaryLabel?: string;
   images?: ProjectImage[];
   snippet?: string;
 };
+
+export const workProjects: Project[] = [
+  {
+    name: "Predictive lead scoring",
+    summary: "Sales teams had many open leads and had to read notes and activity to decide who to contact first.",
+    built: "A scoring API that compares open leads with past conversions using fixed rules and a trained model, then produces a PDF report. A language model writes the explanations and next steps.",
+    stack: ["Python", "FastAPI", "Pydantic", "LiteLLM", "Google Workspace APIs"],
+    images: [{ src: "projects/lead-scoring-flow.svg", alt: "Flow: lead records, rules and trained model, ranked leads, PDF report", label: "Flow", strip: true }],
+  },
+  {
+    name: "Candidate sourcing agent",
+    summary: "Hiring teams searched many job sites by hand for each open role.",
+    built: "An agent that searches the web for each role, checks every result with rules first and AI where rules are not enough, and tracks candidates from saved to applied, with templated email.",
+    stack: ["TypeScript", "Next.js", "PostgreSQL", "Claude API", "n8n"],
+    images: [{ src: "projects/candidate-sourcing-flow.svg", alt: "Flow: open role, web search, rule and AI checks, shortlist, email", label: "Flow", strip: true }],
+  },
+  {
+    name: "Quality system for business apps",
+    summary: "Fixes need proof that the problem existed and that it is gone.",
+    built: "A process that records each finding, reproduces it, fixes it and retests it. It includes CI checks, static analysis, browser tests and a sync that opens and closes tickets from pull requests.",
+    stack: ["Playwright", "GitHub Actions", "Semgrep", "Docker", "Google Apps Script"],
+    images: [{ src: "projects/quality-system-flow.svg", alt: "Flow: finding, reproduce, fix, retest, ticket closed", label: "Flow", strip: true }],
+  },
+  {
+    name: "Email to support ticket automation",
+    summary: "Requests arrived by email with attachments and had to become support tickets.",
+    built: "A durable workflow that reads each attachment, archives it and opens a ticket. Retries do not open a second ticket, and unclear cases are flagged for a person.",
+    stack: ["TypeScript", "Bun", "OpenWorkflow", "PostgreSQL", "Microsoft Graph API", "Azure Document Intelligence"],
+    images: [{ src: "projects/email-to-ticket-flow.svg", alt: "Flow: email arrives, read attachment, archive copy, open ticket. Unclear cases go to a person", label: "Flow", strip: true }],
+  },
+];
 
 export const projectCategories: { title: string; items: Project[] }[] = [
   {
