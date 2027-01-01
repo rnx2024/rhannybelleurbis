@@ -164,7 +164,7 @@ export const workExperience = [
     highlights: [
       "Maintained accurate candidate dashboards and analyzed data to find improvements to processes and workflows.",
       "Identified bottlenecks and resolved them with AI tools and automation, including automated candidate application updates and an FAQ chatbot, increasing team productivity by 50%.",
-      "Mentored interns through guidance on AI tools and prompt engineering training.",
+      "Mentored interns on task implementation, AI tools and prompt engineering.",
     ],
   },
 ];
